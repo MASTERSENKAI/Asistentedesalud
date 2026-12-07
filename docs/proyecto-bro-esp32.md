@@ -83,3 +83,56 @@ Consejo: compra **2 de cada módulo pequeño**. Son baratos y uno se quema fáci
 6. **Personalidad Bro + OTA + carcasa.**
 
 Cada etapa funciona sola antes de pasar a la siguiente.
+
+---
+
+## Versión 2: "reloj Bro" (evaluada el 6 dic 2026)
+
+Idea: un reloj propio con Claude adentro que registre, haga reportes, hable, recuerde cosas y funcione como manager y cuidador.
+
+### ¿Se puede con un ESP32 tipo Waveshare ESP32-S3 1.75" AMOLED redondo?
+Esa placa cuesta ~313 mil COP en Mercado Libre (~35-45 USD en AliExpress). Trae pantalla táctil AMOLED, micrófono, parlante, IMU (sirve para pasos), RTC y batería pequeña.
+
+**Lo que SÍ puede hacer bien:**
+- Hablar contigo, recordatorios, mostrar resúmenes y reportes del día.
+- Registrar por voz ("Bro, me tomé un vaso de agua").
+- Contar pasos con la IMU (aproximado).
+
+**Lo que NO puede igualar a un Galaxy Watch:**
+- Sensores médicos: no tiene pulso, SpO2, ECG, presión ni temperatura. Se le puede pegar un sensor MAX30102, pero es impreciso y no es médico.
+- Batería: con WiFi y micrófono dura horas, no días.
+- Sin conexión propia: depende del WiFi o del hotspot del celular.
+- Grosor y comodidad: es más un "gadget de escritorio o de bolsillo" que un reloj de verdad.
+
+### Camino recomendado (realista)
+1. **Galaxy Watch6/7 para los sensores** (sueño, pasos, pulso) → Samsung Health → Health Connect en el S25+.
+2. **Backend propio de Bro** (Python): perfil, memoria, registro de la app, recordatorios y reportes, con Claude por API.
+3. **Interfaces que hablan con ese backend:**
+   - App o tile en **Wear OS** (Kotlin) en el Galaxy Watch. Es la forma más cercana a "tener a Bro nativo en el reloj".
+   - El **ESP32** como Bro de escritorio con ojos y voz (versión 1).
+   - La app web actual.
+
+### "Leer los otros chats"
+Las conversaciones de claude.ai no se pueden leer por la API. La memoria de Bro tendría que vivir en el backend: perfil, notas, registro diario y resúmenes que tú le pases. Se puede hacer bien, pero es memoria propia, no los chats de la app.
+
+### Costo de la API (precios Anthropic, dic 2026, USD por millón de tokens)
+| Modelo | Entrada | Salida | Entrada en caché |
+|---|---|---|---|
+| Claude Opus 5.5 | $4 | $20 | $0.20 |
+| Claude Sonnet 5.5 | $2 | $10 | $0.10 |
+| Claude Haiku 5.5 | $0.10 | $0.50 | - |
+
+**Estimación para "Bro asistente" (charla corta: ~8k tokens de contexto en caché + ~300 de respuesta):**
+- Con Sonnet 5.5: ~0.006 USD por interacción.
+- Con Opus 5.5: ~0.012 USD por interacción.
+
+| Uso | Interacciones/día | Sonnet 5.5 | Opus 5.5 |
+|---|---|---|---|
+| Ligero | 20 | ~4 USD/mes | ~8 USD/mes |
+| Normal | 50 + 1 reporte diario | ~12-15 USD/mes | ~25-30 USD/mes |
+| Intenso | 150 + reportes | ~35-45 USD/mes | ~70-90 USD/mes |
+| Agente que programa (estilo Claude Code) | horas al día | 100s USD/mes | 100s USD/mes |
+
+- **Voz:** pasar voz a texto y texto a voz (ElevenLabs u otro) suma aparte, ~5-22 USD/mes según el plan.
+- **Cómo funciona:** en console.anthropic.com se crea la cuenta, se cargan créditos prepagados (desde ~5 USD), se genera la API key y se ponen límites de gasto. Es independiente del plan Max.
+- **Truco para ahorrar:** usar Haiku 5.5 para lo rutinario (registrar agua o comida) y Sonnet u Opus solo para reportes y consejos. Así baja a ~3-8 USD/mes.
