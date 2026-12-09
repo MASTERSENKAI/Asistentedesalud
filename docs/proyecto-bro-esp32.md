@@ -136,3 +136,45 @@ Las conversaciones de claude.ai no se pueden leer por la API. La memoria de Bro 
 - **Voz:** pasar voz a texto y texto a voz (ElevenLabs u otro) suma aparte, ~5-22 USD/mes según el plan.
 - **Cómo funciona:** en console.anthropic.com se crea la cuenta, se cargan créditos prepagados (desde ~5 USD), se genera la API key y se ponen límites de gasto. Es independiente del plan Max.
 - **Truco para ahorrar:** usar Haiku 5.5 para lo rutinario (registrar agua o comida) y Sonnet u Opus solo para reportes y consejos. Así baja a ~3-8 USD/mes.
+
+---
+
+## Proyecto 0: pecera holográfica con ESP32 (guardado el 9 dic 2026)
+
+Es un proyecto de calentamiento, más fácil que el "Bro" con voz. Está inspirado en un reel de un maker ("POV: you give your fish a new tank").
+
+### Cómo funciona
+1. **El pez viaja en una plaquita:** una LILYGO T-Display S3 (ESP32-S3 con pantalla a color de 1,9"). El pez es arte ASCII animado (`><((°>`), y también salen burbujas y algas.
+2. **La pecera es un truco óptico ("fantasma de Pepper"):**
+   - Dentro de la base hay otra pantalla mirando hacia arriba.
+   - Encima va un bloque de acrílico transparente con una lámina o vidrio a 45° que refleja esa pantalla.
+   - Con fondo negro, solo se ve el pez brillante "flotando" dentro del bloque.
+3. **Transferencia del pez:** al conectar la plaquita a la base (USB-C), o al acercarla por WiFi con **ESP-NOW**, una placa borra el pez y la otra lo dibuja. Así parece que el pez se pasa de tanque.
+4. **Comida (opcional):** una tarjetica con pantalla **e-ink** ("FISH FOOD") y su propio ESP32. Al acercarla, manda la señal, caen hojuelas y el pez come y engorda si se le da mucho.
+
+### Partes (precios aproximados en COP, sin verificar)
+
+| Parte | Precio |
+|---|---|
+| 2× LILYGO T-Display S3, o 1 T-Display + 1 pantalla para la base | ~80-100k c/u |
+| Bloque/cubo de acrílico transparente + lámina beam-splitter (o acrílico cortado a 45°) | ~20-40k |
+| Pantalla e-ink pequeña + ESP32 para la "comida" (opcional) | ~80-120k |
+| Caja/base impresa en 3D, o cartón/MDF | ~0-40k |
+| Cable USB-C de datos | ~10k |
+| **Total** | **~200-350k** |
+
+### Software
+- Arduino IDE o PlatformIO, con la librería **TFT_eSPI** o **LovyanGFX** para las pantallas.
+- Animación: un pez en texto que se mueve, burbujas que suben y algas que se mecen. Va en **fondo negro puro** para que el efecto holograma funcione.
+- Comunicación: **ESP-NOW** entre placas (no necesita router), o serial por USB.
+- E-ink: librería **GxEPD2**.
+
+### Etapas
+1. Prender una T-Display S3 y dibujar el pez moviéndose.
+2. Armar el bloque de acrílico a 45° sobre la pantalla y probar el efecto holograma.
+3. Pasar el pez de una placa a la otra con ESP-NOW.
+4. Agregar la tarjeta e-ink de comida.
+5. **Conexión con Bro:** el pez muestra el agua del día, se pone feliz si cumples la meta o te recuerda los suplementos en la noche, leyendo los datos desde el backend.
+
+### Por qué empezar por aquí
+Enseña lo básico (pantallas, ESP32, comunicación entre placas y un poco de óptica) sin micrófono, sin API y sin costos mensuales. Queda algo bonito para el escritorio, y es la base para el "Bro" de escritorio después.
